@@ -44,7 +44,7 @@ jobs:
       #   harden-runner has never run in this repository, so no endpoint baseline
       #   exists and a block policy written without one fails closed on its first run;
       #   audit is what produces that list
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -57,7 +57,7 @@ jobs:
 
       # package-manager-cache disabled: release-triggered job — zizmor flags setup-node v7's
       # auto-enabled cache here as a cache-poisoning risk even though npm ci runs below.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
@@ -230,7 +230,7 @@ jobs:
       # pre-built artifact and publishes/attests it), so its egress needs are fixed and known —
       # allowlist them instead of just auditing, since this job holds the registry/OIDC/
       # attestation credentials a compromised dependency would want to exfiltrate.
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -245,7 +245,7 @@ jobs:
       # package-manager-cache disabled: this job never installs deps (only publishes the
       # pre-built artifact below), so the cache would be both useless and a cache-poisoning
       # risk (zizmor) in this release-triggered, privileged job.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
